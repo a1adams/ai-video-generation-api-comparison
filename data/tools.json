@@ -1,7 +1,7 @@
 {
   "keyword": "ai video generation api",
   "title": "AI video generation API comparison: async jobs, webhooks, idempotency and cost per job across 8 providers",
-  "lastChecked": "2026-11-23",
+  "lastChecked": "2026-11-30",
   "capabilityChecks": [
     {
       "key": "asyncJobPolling",
@@ -106,7 +106,7 @@
         "lastPush": "2026-11-20T21:39:18Z",
         "latestRelease": "v5.29.0",
         "latestReleaseDate": "2026-11-20",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       }
     },
     {
@@ -143,7 +143,7 @@
         "lastPush": "2026-09-17T22:09:08Z",
         "latestRelease": "v0.5.0",
         "latestReleaseDate": "2026-08-05",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       }
     },
     {
@@ -176,11 +176,11 @@
         "officialSdkOrCliRepo": true
       },
       "live": {
-        "stars": 4089,
-        "lastPush": "2026-11-23T18:04:05Z",
+        "stars": 4101,
+        "lastPush": "2026-11-30T14:57:14Z",
         "latestRelease": "v3.6.1",
         "latestReleaseDate": "2026-11-18",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       }
     },
     {
@@ -213,11 +213,11 @@
         "officialSdkOrCliRepo": true
       },
       "live": {
-        "stars": 2231,
+        "stars": 2245,
         "lastPush": "2026-11-10T14:01:25Z",
         "latestRelease": "v1.0.29",
         "latestReleaseDate": "2026-11-10",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       }
     },
     {
@@ -250,11 +250,11 @@
         "officialSdkOrCliRepo": true
       },
       "live": {
-        "stars": 983,
-        "lastPush": "2026-11-23T16:34:57Z",
-        "latestRelease": "fal_v1.84.1",
-        "latestReleaseDate": "2026-11-13",
-        "checkedAt": "2026-11-23"
+        "stars": 986,
+        "lastPush": "2026-11-30T18:30:23Z",
+        "latestRelease": "isolate_proto_v0.34.7",
+        "latestReleaseDate": "2026-11-27",
+        "checkedAt": "2026-11-30"
       }
     },
     {
@@ -287,11 +287,11 @@
         "officialSdkOrCliRepo": true
       },
       "live": {
-        "stars": 919,
+        "stars": 920,
         "lastPush": "2025-08-26T17:18:17Z",
         "latestRelease": "1.0.7",
         "latestReleaseDate": "2025-05-27",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       }
     },
     {
@@ -325,10 +325,10 @@
       },
       "live": {
         "stars": 3,
-        "lastPush": "2026-11-18T12:04:50Z",
+        "lastPush": "2026-11-25T12:12:35Z",
         "latestRelease": "v1.10.0",
         "latestReleaseDate": "2026-11-17",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       }
     }
   ]
