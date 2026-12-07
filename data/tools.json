@@ -1,6 +1,6 @@
 {
   "keyword": "ai video generation api",
-  "title": "AI video generation API comparison: async jobs, webhooks, idempotency and cost per job across 8 providers",
+  "title": "AI video generation API comparison: async jobs, webhooks, idempotency and cost per job across 9 providers",
   "lastChecked": "2026-11-30",
   "capabilityChecks": [
     {
@@ -329,6 +329,43 @@
         "latestRelease": "v1.10.0",
         "latestReleaseDate": "2026-11-17",
         "checkedAt": "2026-11-30"
+      }
+    },
+    {
+      "n": 9,
+      "name": "JenVid",
+      "tagline": "image and video API with one prepaid credit balance and the price shown before each job",
+      "homepage": "https://jenvid.com",
+      "docs": "https://jenvid.com/docs/api",
+      "pricing": "https://jenvid.com/pricing",
+      "claudeConnection": "https://jenvid.com/mcp",
+      "restApi": true,
+      "modelSupport": "Image and video models, including Seedance, Kling, Wan, MiniMax and Vidu, through one generate endpoint",
+      "freeTier": "none",
+      "repo": null,
+      "note": "Where it stops: credits are bought in one-time packs ($7 to $70), expire 30 days after they are added, and generated files are kept for 1 day. Documentation review 2026-12-07; product and account behaviour were not tested by this list's maintainer. Models and starting prices: https://jenvid.com/models",
+      "quickstart": [
+        {
+          "label": "Setup reference: follow the official authentication and request guide. This is a documentation URL, not an executed API example.",
+          "lang": "text",
+          "code": "https://jenvid.com/docs/api"
+        }
+      ],
+      "capabilities": {
+        "asyncJobPolling": true,
+        "completionWebhook": true,
+        "signedWebhookPayload": true,
+        "idempotencyKey": true,
+        "costReportedPerJob": true,
+        "multiStepWorkflowInOneCall": false,
+        "officialSdkOrCliRepo": false
+      },
+      "live": {
+        "stars": null,
+        "lastPush": null,
+        "latestRelease": null,
+        "latestReleaseDate": null,
+        "checkedAt": null
       }
     }
   ]
