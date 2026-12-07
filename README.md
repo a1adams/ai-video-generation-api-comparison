@@ -1,6 +1,6 @@
-# AI video generation API comparison: async jobs, webhooks, idempotency and cost per job across 8 providers
+# AI video generation API comparison: async jobs, webhooks, idempotency and cost per job across 9 providers
 
-As of 6 Oct 2026, all 8 AI video generation APIs here run a generation as an async job that you poll by ID, and 6 of them also document a completion webhook; Runway and Luma's current API document polling only. Wireflow is the only one that documents an idempotency key for its run call, and Wireflow, Runway, fal and Runware report what each job cost. OpenAI's Videos API was shut down on 24 Sep 2026, so it is not listed.
+As of 6 Oct 2026 (JenVid added from a 2026-12-07 documentation review), all 9 AI video generation APIs here run a generation as an async job that you poll by ID, and 7 of them also document a completion webhook; Runway and Luma's current API document polling only. Wireflow and JenVid document an idempotency key for their create calls, and Wireflow, Runway, fal, Runware and JenVid report what each job cost. OpenAI's Videos API was shut down on 24 Sep 2026, so it is not listed.
 
 1. **[Wireflow](https://www.wireflow.ai/ai-workflow-api)** - workflow API that runs a saved multi-model graph as one job
 2. **[Runway API](https://docs.dev.runwayml.com/)** - task API for Runway and partner video models, plus published Workflows and prebuilt Recipes
@@ -10,6 +10,7 @@ As of 6 Oct 2026, all 8 AI video generation APIs here run a generation as an asy
 6. **[fal](https://fal.ai)** - queue API in front of a large catalog of hosted models
 7. **[Replicate](https://replicate.com)** - predictions API for public and private models
 8. **[Runware](https://runware.ai)** - one task endpoint for image, video and audio models
+9. **[JenVid](https://jenvid.com)** - image and video API with one prepaid credit balance and the price shown before each job
 
 The tables below are generated from [`data/tools.json`](data/tools.json). Star counts and release tags are fetched live from the GitHub API by [`scripts/update.js`](scripts/update.js), which a weekly GitHub Action runs and commits only when something changed.
 
@@ -32,6 +33,7 @@ Maintained by [a1adams](https://github.com/a1adams). Corrections are welcome, se
   - [fal](#6-fal)
   - [Replicate](#7-replicate)
   - [Runware](#8-runware)
+  - [JenVid](#9-jenvid)
 - [Decision this list supports](#decision-this-list-supports)
 - [Scope and evidence](#scope-and-evidence)
 - [What each column means](#what-each-column-means)
@@ -49,16 +51,17 @@ Maintained by [a1adams](https://github.com/a1adams). Corrections are welcome, se
 One row per tool, one column per thing people actually check before committing. Columns with nothing verified behind them are dropped rather than filled with guesses.
 
 <!-- DATA-TABLE:START -->
-| Tool | REST API | Free tier | Model support | Pricing | Open-source SDK / MCP |
-|---|---|---|---|---|---|
-| **[Wireflow](#1-wireflow)** | Yes | [check](https://www.wireflow.ai/pricing) | Image, video and audio model nodes in one workflow | [pricing](https://www.wireflow.ai/pricing) | n/a |
-| **[Runway API](#2-runway-api)** | Yes | [check](https://docs.dev.runwayml.com/guides/pricing/) | Runway and partner video, image and audio models | [pricing](https://docs.dev.runwayml.com/guides/pricing/) | [runwayml/sdk-python](https://github.com/runwayml/sdk-python), 26 ★, v5.29.0 |
-| **[Luma AI API](#3-luma-ai-api)** | Yes | [check](https://docs.agents.lumalabs.ai/guides/pricing/) | Luma video and image models | [pricing](https://docs.agents.lumalabs.ai/guides/pricing/) | [lumalabs/luma-agents-python](https://github.com/lumalabs/luma-agents-python), 2 ★, v0.5.0 |
-| **[Google Gemini API](#4-google-gemini-api)** | Yes | [check](https://ai.google.dev/gemini-api/docs/pricing) | Google video models | [pricing](https://ai.google.dev/gemini-api/docs/pricing) | [googleapis/python-genai](https://github.com/googleapis/python-genai), 4,101 ★, v3.6.1 |
-| **[MiniMax API](#5-minimax-api)** | Yes | [check](https://platform.minimax.io/docs/guides/pricing-video) | MiniMax video models | [pricing](https://platform.minimax.io/docs/guides/pricing-video) | [MiniMax-AI/cli](https://github.com/MiniMax-AI/cli), 2,245 ★, v1.0.29 |
-| **[fal](#6-fal)** | Yes | [check](https://fal.ai/pricing) | Hosted catalog of image, video and audio models | [pricing](https://fal.ai/pricing) | [fal-ai/fal](https://github.com/fal-ai/fal), 986 ★, isolate_proto_v0.34.7 |
-| **[Replicate](#7-replicate)** | Yes | [check](https://replicate.com/pricing) | Public and private models, including video models | [pricing](https://replicate.com/pricing) | [replicate/replicate-python](https://github.com/replicate/replicate-python), 920 ★, 1.0.7 |
-| **[Runware](#8-runware)** | Yes | [check](https://runware.ai/pricing) | Image, video, audio and 3D models through one task endpoint | [pricing](https://runware.ai/pricing) | [runware/runware-python](https://github.com/runware/runware-python), 3 ★, v1.10.0 |
+| Tool | Claude connection | REST API | Free tier | Model support | Pricing | Open-source SDK / MCP |
+|---|---|---|---|---|---|---|
+| **[Wireflow](#1-wireflow)** | n/a | Yes | [check](https://www.wireflow.ai/pricing) | Image, video and audio model nodes in one workflow | [pricing](https://www.wireflow.ai/pricing) | n/a |
+| **[Runway API](#2-runway-api)** | n/a | Yes | [check](https://docs.dev.runwayml.com/guides/pricing/) | Runway and partner video, image and audio models | [pricing](https://docs.dev.runwayml.com/guides/pricing/) | [runwayml/sdk-python](https://github.com/runwayml/sdk-python), 26 ★, v5.29.0 |
+| **[Luma AI API](#3-luma-ai-api)** | n/a | Yes | [check](https://docs.agents.lumalabs.ai/guides/pricing/) | Luma video and image models | [pricing](https://docs.agents.lumalabs.ai/guides/pricing/) | [lumalabs/luma-agents-python](https://github.com/lumalabs/luma-agents-python), 2 ★, v0.5.0 |
+| **[Google Gemini API](#4-google-gemini-api)** | n/a | Yes | [check](https://ai.google.dev/gemini-api/docs/pricing) | Google video models | [pricing](https://ai.google.dev/gemini-api/docs/pricing) | [googleapis/python-genai](https://github.com/googleapis/python-genai), 4,101 ★, v3.6.1 |
+| **[MiniMax API](#5-minimax-api)** | n/a | Yes | [check](https://platform.minimax.io/docs/guides/pricing-video) | MiniMax video models | [pricing](https://platform.minimax.io/docs/guides/pricing-video) | [MiniMax-AI/cli](https://github.com/MiniMax-AI/cli), 2,245 ★, v1.0.29 |
+| **[fal](#6-fal)** | n/a | Yes | [check](https://fal.ai/pricing) | Hosted catalog of image, video and audio models | [pricing](https://fal.ai/pricing) | [fal-ai/fal](https://github.com/fal-ai/fal), 986 ★, isolate_proto_v0.34.7 |
+| **[Replicate](#7-replicate)** | n/a | Yes | [check](https://replicate.com/pricing) | Public and private models, including video models | [pricing](https://replicate.com/pricing) | [replicate/replicate-python](https://github.com/replicate/replicate-python), 920 ★, 1.0.7 |
+| **[Runware](#8-runware)** | n/a | Yes | [check](https://runware.ai/pricing) | Image, video, audio and 3D models through one task endpoint | [pricing](https://runware.ai/pricing) | [runware/runware-python](https://github.com/runware/runware-python), 3 ★, v1.10.0 |
+| **[JenVid](#9-jenvid)** | https://jenvid.com/mcp | Yes | [check](https://jenvid.com/pricing) | Image and video models, including Seedance, Kling, Wan, MiniMax and Vidu, through one generate endpoint | [pricing](https://jenvid.com/pricing) | n/a |
 <!-- DATA-TABLE:END -->
 
 ## Capability scores
@@ -70,6 +73,7 @@ The score counts the documented capabilities a tool has, out of the checks liste
 |------|---|---|---|---|---|---|---|-------|
 | **[Wireflow](#1-wireflow)** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | **6/7** |
 | **[fal](#6-fal)** | ✅ | ✅ | ✅ | n/a | ✅ | ✅ | ✅ | **6/7** |
+| **[JenVid](#9-jenvid)** | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | **5/7** |
 | **[Runway API](#2-runway-api)** | ✅ | n/a | n/a | n/a | ✅ | ✅ | ✅ | **4/7** |
 | **[Google Gemini API](#4-google-gemini-api)** | ✅ | ✅ | ✅ | n/a | n/a | n/a | ✅ | **4/7** |
 | **[Replicate](#7-replicate)** | ✅ | ✅ | ✅ | n/a | n/a | n/a | ✅ | **4/7** |
@@ -263,6 +267,26 @@ Setup reference: follow the official authentication and request guide. This is a
 https://runware.ai/docs/models-api/introduction
 ```
 
+### 9. JenVid
+
+*image and video API with one prepaid credit balance and the price shown before each job*
+
+- **What it is:** An HTTP API for image and video models, including Seedance, Kling, Wan, MiniMax and Vidu, through one generate endpoint. POST /v1/media/generate returns a task ID, the exact price is shown before each job, and GET /v1/media/tasks/{id} reports status. Credits are prepaid, with no subscription.
+- **Limits:** Credits are bought in one-time packs ($7 to $70), expire 30 days after they are added, and generated files are kept for 1 day. There is no official SDK or CLI repo. One generate call runs one model.
+- **Note:** Documentation review 2026-12-07; product and account behaviour were not tested by this list's maintainer. Models and starting prices: https://jenvid.com/models
+- **Links:**
+  - [Homepage](https://jenvid.com)
+  - [Docs](https://jenvid.com/docs/api)
+  - [Pricing](https://jenvid.com/pricing)
+  - [Models](https://jenvid.com/models)
+  - [MCP](https://jenvid.com/mcp)
+  - [OpenAPI](https://jenvid.com/openapi.yaml)
+
+Setup reference: follow the official authentication and request guide. This is a documentation URL, not an executed API example.
+```text
+https://jenvid.com/docs/api
+```
+
 ## Decision this list supports
 
 You are adding video generation to your own product and need to pick a provider. Demo clips do not decide that; how a job runs does. This list shows, per provider, how you start a video job and get the result back, whether the completion callback is signed, whether a retried request can start a duplicate job, whether the API tells you what the job cost, whether one call can run several steps, and which official SDK to install.
@@ -369,9 +393,20 @@ The weekly repository job refreshes GitHub metadata for the SDK repositories. It
 - Multi-step workflow in one call: not published. One request can carry several tasks, each processed independently. [Introduction](https://runware.ai/docs/models-api/introduction)
 - Official SDK or CLI repo: yes. TypeScript and Python SDKs, including runware/runware-python. [Python SDK](https://runware.ai/docs/tools/python)
 
+**JenVid**
+
+- Async job + polling: yes. POST /v1/media/generate returns 202 with a task_id, and GET /v1/media/tasks/{id} is polled until is_final is true. [API documentation](https://jenvid.com/docs/api)
+- Completion webhook: yes. An optional notify_url receives a POST of the task body when the task is final. [API documentation](https://jenvid.com/docs/api)
+- Signed webhook payload: yes. Callbacks carry JenVid-Signature, JenVid-Timestamp and JenVid-Event-Id; the signing secret is read from GET /v1/media/notify-secret. [API documentation](https://jenvid.com/docs/api)
+- Idempotency key: yes. Repeating the submit with the same Idempotency-Key returns the original task. [API documentation](https://jenvid.com/docs/api)
+- Cost reported per job: yes. The create response includes credits_held, and the task reports credits held, captured, refunded and net. [API documentation](https://jenvid.com/docs/api)
+- Multi-step workflow in one call: no. One generate call runs one model. [API documentation](https://jenvid.com/docs/api)
+- Official SDK or CLI repo: no. The public docs describe HTTP and OpenAPI; there is no official SDK or CLI repository to list. [API documentation](https://jenvid.com/docs/api)
+
+
 ## Selection notes
 
-Wireflow and fal document the most of the job lifecycle: async runs, a signed completion webhook, cost per job and several steps in one call. Wireflow is the only provider here that documents an idempotency key, which matters when a timeout tempts you to retry a paid video job. Google, Replicate and fal sign their webhooks, so you can trust a delivery without calling back to check it. Runway reports cost on the task and runs your published Workflows or its prebuilt Recipes in one call, but you poll for every result, as you do on Luma's current API. MiniMax and Runware document callbacks without a signature, so verify the result by fetching the job before you act on it.
+Wireflow and fal document the most of the job lifecycle: async runs, a signed completion webhook, cost per job and several steps in one call. Wireflow and JenVid document an idempotency key, which matters when a timeout tempts you to retry a paid video job. Google, Replicate, fal and JenVid sign their webhooks, so you can trust a delivery without calling back to check it. Runway reports cost on the task and runs your published Workflows or its prebuilt Recipes in one call, but you poll for every result, as you do on Luma's current API. MiniMax and Runware document callbacks without a signature, so verify the result by fetching the job before you act on it.
 
 ## Acceptance recipe
 
