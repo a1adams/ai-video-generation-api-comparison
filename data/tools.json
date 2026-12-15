@@ -1,7 +1,7 @@
 {
   "keyword": "ai video generation api",
   "title": "AI video generation API comparison: async jobs, webhooks, idempotency and cost per job across 8 providers",
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2026-12-15",
   "capabilityChecks": [
     {
       "key": "asyncJobPolling",
@@ -103,10 +103,10 @@
       },
       "live": {
         "stars": 26,
-        "lastPush": "2026-12-07T16:28:05Z",
-        "latestRelease": "v5.31.0",
-        "latestReleaseDate": "2026-12-04",
-        "checkedAt": "2026-12-07"
+        "lastPush": "2026-12-09T12:17:31Z",
+        "latestRelease": "v5.32.0",
+        "latestReleaseDate": "2026-12-08",
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -143,7 +143,7 @@
         "lastPush": "2026-09-17T22:09:08Z",
         "latestRelease": "v0.5.0",
         "latestReleaseDate": "2026-08-05",
-        "checkedAt": "2026-12-07"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -176,11 +176,11 @@
         "officialSdkOrCliRepo": true
       },
       "live": {
-        "stars": 4131,
-        "lastPush": "2026-12-07T19:07:14Z",
-        "latestRelease": "v3.7.0",
-        "latestReleaseDate": "2026-12-02",
-        "checkedAt": "2026-12-07"
+        "stars": 4146,
+        "lastPush": "2026-12-15T01:26:03Z",
+        "latestRelease": "v3.9.0",
+        "latestReleaseDate": "2026-12-09",
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -213,11 +213,11 @@
         "officialSdkOrCliRepo": true
       },
       "live": {
-        "stars": 2263,
+        "stars": 2282,
         "lastPush": "2026-12-04T09:06:36Z",
         "latestRelease": "v1.0.31",
         "latestReleaseDate": "2026-12-04",
-        "checkedAt": "2026-12-07"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -250,11 +250,11 @@
         "officialSdkOrCliRepo": true
       },
       "live": {
-        "stars": 991,
-        "lastPush": "2026-12-07T19:06:06Z",
+        "stars": 996,
+        "lastPush": "2026-12-10T18:18:17Z",
         "latestRelease": "fal_client_v1.1.0",
         "latestReleaseDate": "2026-12-04",
-        "checkedAt": "2026-12-07"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -287,11 +287,11 @@
         "officialSdkOrCliRepo": true
       },
       "live": {
-        "stars": 920,
+        "stars": 919,
         "lastPush": "2025-08-26T17:18:17Z",
         "latestRelease": "1.0.7",
         "latestReleaseDate": "2025-05-27",
-        "checkedAt": "2026-12-07"
+        "checkedAt": "2026-12-15"
       }
     },
     {
@@ -325,10 +325,10 @@
       },
       "live": {
         "stars": 3,
-        "lastPush": "2026-12-07T16:59:47Z",
-        "latestRelease": "v2.2.0",
-        "latestReleaseDate": "2026-12-07",
-        "checkedAt": "2026-12-07"
+        "lastPush": "2026-12-10T20:08:37Z",
+        "latestRelease": "v2.4.1",
+        "latestReleaseDate": "2026-12-10",
+        "checkedAt": "2026-12-15"
       }
     }
   ]
