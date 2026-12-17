@@ -330,6 +330,36 @@
         "latestReleaseDate": "2026-12-10",
         "checkedAt": "2026-12-15"
       }
+    },
+    {
+      "n": 9,
+      "name": "CLōD",
+      "tagline": "OpenAI-compatible async video API with one key for video, image, LLM and audio models",
+      "homepage": "https://clod.io",
+      "docs": "https://app.clod.io/docs/video.md",
+      "pricing": "https://clod.io/pricing",
+      "claudeConnection": null,
+      "restApi": true,
+      "modelSupport": "Seedance, Veo 3.1, Kling, MiniMax, Vidu, Wan and LTX video models, plus LLM, image, speech and embedding models on the same key",
+      "freeTier": "yes",
+      "repo": null,
+      "note": "Documentation review 2026-12-17; product and account behaviour were not tested. Submitted by the vendor (LōD Technologies).",
+      "quickstart": [
+        {
+          "label": "Setup reference: follow the official video guide. This is a documentation URL, not an executed API example.",
+          "lang": "text",
+          "code": "https://app.clod.io/docs/video.md"
+        }
+      ],
+      "capabilities": {
+        "asyncJobPolling": true,
+        "completionWebhook": true,
+        "signedWebhookPayload": null,
+        "idempotencyKey": true,
+        "costReportedPerJob": null,
+        "multiStepWorkflowInOneCall": null,
+        "officialSdkOrCliRepo": false
+      }
     }
   ]
 }

@@ -10,6 +10,7 @@ As of 6 Oct 2026, all 8 AI video generation APIs here run a generation as an asy
 6. **[fal](https://fal.ai)** - queue API in front of a large catalog of hosted models
 7. **[Replicate](https://replicate.com)** - predictions API for public and private models
 8. **[Runware](https://runware.ai)** - one task endpoint for image, video and audio models
+9. **[CLōD](https://clod.io)** - OpenAI-compatible async video API with one key for video, image, LLM and audio models
 
 The tables below are generated from [`data/tools.json`](data/tools.json). Star counts and release tags are fetched live from the GitHub API by [`scripts/update.js`](scripts/update.js), which a weekly GitHub Action runs and commits only when something changed.
 
@@ -32,6 +33,7 @@ Maintained by [a1adams](https://github.com/a1adams). Corrections are welcome, se
   - [fal](#6-fal)
   - [Replicate](#7-replicate)
   - [Runware](#8-runware)
+  - [CLōD](#9-clōd)
 - [Decision this list supports](#decision-this-list-supports)
 - [Scope and evidence](#scope-and-evidence)
 - [What each column means](#what-each-column-means)
@@ -59,6 +61,7 @@ One row per tool, one column per thing people actually check before committing. 
 | **[fal](#6-fal)** | Yes | [check](https://fal.ai/pricing) | Hosted catalog of image, video and audio models | [pricing](https://fal.ai/pricing) | [fal-ai/fal](https://github.com/fal-ai/fal), 996 ★, fal_client_v1.1.0 |
 | **[Replicate](#7-replicate)** | Yes | [check](https://replicate.com/pricing) | Public and private models, including video models | [pricing](https://replicate.com/pricing) | [replicate/replicate-python](https://github.com/replicate/replicate-python), 919 ★, 1.0.7 |
 | **[Runware](#8-runware)** | Yes | [check](https://runware.ai/pricing) | Image, video, audio and 3D models through one task endpoint | [pricing](https://runware.ai/pricing) | [runware/runware-python](https://github.com/runware/runware-python), 3 ★, v2.4.1 |
+| **[CLōD](#9-cld)** | Yes | Yes | Seedance, Veo 3.1, Kling, MiniMax, Vidu, Wan and LTX video models, plus LLM, image, speech and embedding models on the same key | [pricing](https://clod.io/pricing) | n/a |
 <!-- DATA-TABLE:END -->
 
 ## Capability scores
@@ -75,6 +78,7 @@ The score counts the documented capabilities a tool has, out of the checks liste
 | **[Replicate](#7-replicate)** | ✅ | ✅ | ✅ | n/a | n/a | n/a | ✅ | **4/7** |
 | **[Runware](#8-runware)** | ✅ | ✅ | n/a | n/a | ✅ | n/a | ✅ | **4/7** |
 | **[MiniMax API](#5-minimax-api)** | ✅ | ✅ | n/a | n/a | n/a | n/a | ✅ | **3/7** |
+| **[CLōD](#9-cld)** | ✅ | ✅ | n/a | ✅ | n/a | n/a | ❌ | **3/7** |
 | **[Luma AI API](#3-luma-ai-api)** | ✅ | ❌ | n/a | n/a | n/a | n/a | ✅ | **2/7** |
 <!-- CAPABILITY-SCORES:END -->
 
@@ -263,6 +267,25 @@ Setup reference: follow the official authentication and request guide. This is a
 https://runware.ai/docs/models-api/introduction
 ```
 
+### 9. CLōD
+
+*OpenAI-compatible async video API with one key for video, image, LLM and audio models*
+
+- **What it is:** POST /v1/videos creates a text-to-video or image-to-video job that you poll at GET /v1/videos/{id}, or you pass a webhook_url and receive the completed job with a time-limited download_url. The same OpenAI-compatible key also serves LLM, image, speech and embedding models, and requests fall back automatically to another provider serving the same model.
+- **Limits:** No official SDK; use an OpenAI SDK or plain HTTP. Video cost is estimated before generation with GET /v1/videos/estimate rather than returned on the job. A job can only be cancelled while it is queued; once in progress it is billed when it finishes.
+- **Note:** Documentation review 2026-12-17; product and account behaviour were not tested. Submitted by the vendor (LōD Technologies).
+- **Links:**
+  - [Homepage](https://clod.io)
+  - [Docs](https://app.clod.io/docs/video.md)
+  - [Pricing](https://clod.io/pricing)
+  - [Official source 2](https://api.clod.io/llms.txt)
+  - [Official source 3](https://app.clod.io/docs/models-and-pricing.md)
+
+Setup reference: follow the official video guide. This is a documentation URL, not an executed API example.
+```text
+https://app.clod.io/docs/video.md
+```
+
 ## Decision this list supports
 
 You are adding video generation to your own product and need to pick a provider. Demo clips do not decide that; how a job runs does. This list shows, per provider, how you start a video job and get the result back, whether the completion callback is signed, whether a retried request can start a duplicate job, whether the API tells you what the job cost, whether one call can run several steps, and which official SDK to install.
@@ -368,6 +391,16 @@ The weekly repository job refreshes GitHub metadata for the SDK repositories. It
 - Cost reported per job: yes. includeCost true adds a cost field to the task response. [Introduction](https://runware.ai/docs/models-api/introduction)
 - Multi-step workflow in one call: not published. One request can carry several tasks, each processed independently. [Introduction](https://runware.ai/docs/models-api/introduction)
 - Official SDK or CLI repo: yes. TypeScript and Python SDKs, including runware/runware-python. [Python SDK](https://runware.ai/docs/tools/python)
+
+**CLōD**
+
+- Async job + polling: yes. POST /v1/videos is asynchronous; poll GET /v1/videos/{id} until it is done. [Video](https://app.clod.io/docs/video.md)
+- Completion webhook: yes. The completed job is sent to your webhook_url with download_url and download_url_expires_at. [Video](https://app.clod.io/docs/video.md)
+- Signed webhook payload: not published.
+- Idempotency key: yes. An Idempotency-Key on POST /v1/videos, /v1/video-edits, /extend and /remix returns the first job and bills it once; the same key with a different body answers 409 idempotency_key_reused. [Video](https://app.clod.io/docs/video.md)
+- Cost reported per job: not published for video. Synchronous calls return X-Clod-Cost-USD; video is priced up front with GET /v1/videos/estimate. [API guide](https://api.clod.io/llms.txt)
+- Multi-step workflow in one call: not published. Each call runs one model.
+- Official SDK or CLI repo: no. Any OpenAI SDK works by changing base_url. [Get started](https://app.clod.io/docs/overview.md)
 
 ## Selection notes
 
