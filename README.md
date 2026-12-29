@@ -10,6 +10,7 @@ As of 6 Oct 2026, all 8 AI video generation APIs here run a generation as an asy
 6. **[fal](https://fal.ai)** - queue API in front of a large catalog of hosted models
 7. **[Replicate](https://replicate.com)** - predictions API for public and private models
 8. **[Runware](https://runware.ai)** - one task endpoint for image, video and audio models
+9. **[Scenepond](https://open.scenepond.ai/en)** - async task API for multi-vendor video and image models with Idempotency-Key and per-job cost
 
 The tables below are generated from [`data/tools.json`](data/tools.json). Star counts and release tags are fetched live from the GitHub API by [`scripts/update.js`](scripts/update.js), which a weekly GitHub Action runs and commits only when something changed.
 
@@ -32,6 +33,7 @@ Maintained by [a1adams](https://github.com/a1adams). Corrections are welcome, se
   - [fal](#6-fal)
   - [Replicate](#7-replicate)
   - [Runware](#8-runware)
+  - [Scenepond](#9-scenepond)
 - [Decision this list supports](#decision-this-list-supports)
 - [Scope and evidence](#scope-and-evidence)
 - [What each column means](#what-each-column-means)
@@ -59,6 +61,7 @@ One row per tool, one column per thing people actually check before committing. 
 | **[fal](#6-fal)** | Yes | [check](https://fal.ai/pricing) | Hosted catalog of image, video and audio models | [pricing](https://fal.ai/pricing) | [fal-ai/fal](https://github.com/fal-ai/fal), 1,013 ★, fal_v1.88.0 |
 | **[Replicate](#7-replicate)** | Yes | [check](https://replicate.com/pricing) | Public and private models, including video models | [pricing](https://replicate.com/pricing) | [replicate/replicate-python](https://github.com/replicate/replicate-python), 919 ★, 1.0.7 |
 | **[Runware](#8-runware)** | Yes | [check](https://runware.ai/pricing) | Image, video, audio and 3D models through one task endpoint | [pricing](https://runware.ai/pricing) | [runware/runware-python](https://github.com/runware/runware-python), 3 ★, v2.6.0 |
+| **[Scenepond](#9-scenepond)** | Yes | No | Hosted video and image models (Seedance, Kling, HappyWan, Veo, Muse Video) through POST /v1/tasks | [pricing](https://open.scenepond.ai/en/pricing) | [lingozhi/scenepond-mcp](https://github.com/lingozhi/scenepond-mcp), 0 ★, v0.2.0 |
 <!-- DATA-TABLE:END -->
 
 ## Capability scores
@@ -74,6 +77,7 @@ The score counts the documented capabilities a tool has, out of the checks liste
 | **[Google Gemini API](#4-google-gemini-api)** | ✅ | ✅ | ✅ | n/a | n/a | n/a | ✅ | **4/7** |
 | **[Replicate](#7-replicate)** | ✅ | ✅ | ✅ | n/a | n/a | n/a | ✅ | **4/7** |
 | **[Runware](#8-runware)** | ✅ | ✅ | n/a | n/a | ✅ | n/a | ✅ | **4/7** |
+| **[Scenepond](#9-scenepond)** | ✅ | n/a | n/a | ✅ | ✅ | n/a | ✅ | **4/7** |
 | **[MiniMax API](#5-minimax-api)** | ✅ | ✅ | n/a | n/a | n/a | n/a | ✅ | **3/7** |
 | **[Luma AI API](#3-luma-ai-api)** | ✅ | ❌ | n/a | n/a | n/a | n/a | ✅ | **2/7** |
 <!-- CAPABILITY-SCORES:END -->
@@ -263,6 +267,25 @@ Setup reference: follow the official authentication and request guide. This is a
 https://runware.ai/docs/models-api/introduction
 ```
 
+### 9. Scenepond
+
+*async task API for multi-vendor video and image models with Idempotency-Key and per-job cost*
+
+- **What it is:** A unified multimodal API where POST /v1/tasks submits asynchronous video and image generation jobs across multiple labs (Seedance, Kling, HappyWan, Veo, Muse Video), returning a task_id immediately for polling via GET /v1/tasks/{task_id} and GET /v1/tasks/{task_id}/artifacts. It accepts an Idempotency-Key header on task creation and settles failed jobs at zero charge (error.charged: false).
+- **Limits:** Polling only via GET /v1/tasks/{task_id} (or the official CLI --wait flag); no completion webhook is documented. Each POST /v1/tasks submission runs one model task rather than a multi-node workflow graph, and there is no free tier (prepaid pay-per-call balance only).
+- **Note:** Documentation and OpenAPI review 2026-12-29.
+- **Links:**
+  - [Homepage](https://open.scenepond.ai/en)
+  - [Docs](https://open.scenepond.ai/en/guides/async-media-tasks)
+  - [Pricing](https://open.scenepond.ai/en/pricing)
+  - [OpenAPI 3.1 Spec](https://open.scenepond.ai/openapi.json)
+  - [lingozhi/scenepond-mcp](https://github.com/lingozhi/scenepond-mcp)
+
+CLI dry-run quote (no API call spent) from the official CLI and async task docs:
+```bash
+npx -y scenepond video --model bytedance/seedance-2.6/text-to-video --prompt "Aerial coastline at dawn" --dry-run
+```
+
 ## Decision this list supports
 
 You are adding video generation to your own product and need to pick a provider. Demo clips do not decide that; how a job runs does. This list shows, per provider, how you start a video job and get the result back, whether the completion callback is signed, whether a retried request can start a duplicate job, whether the API tells you what the job cost, whether one call can run several steps, and which official SDK to install.
@@ -369,6 +392,16 @@ The weekly repository job refreshes GitHub metadata for the SDK repositories. It
 - Multi-step workflow in one call: not published. One request can carry several tasks, each processed independently. [Introduction](https://runware.ai/docs/models-api/introduction)
 - Official SDK or CLI repo: yes. TypeScript and Python SDKs, including runware/runware-python. [Python SDK](https://runware.ai/docs/tools/python)
 
+**Scenepond**
+
+- Async job + polling: yes. POST /v1/tasks returns a task_id immediately; GET /v1/tasks/{task_id} reports status and settlement metadata, and GET /v1/tasks/{task_id}/artifacts returns output media URLs. [Async Media Tasks Guide](https://open.scenepond.ai/en/guides/async-media-tasks) and [OpenAPI Spec](https://open.scenepond.ai/openapi.json)
+- Completion webhook: not published. The API documents polling GET /v1/tasks/{task_id} or waiting with the CLI. [Async Media Tasks Guide](https://open.scenepond.ai/en/guides/async-media-tasks)
+- Signed webhook payload: not published. [OpenAPI Spec](https://open.scenepond.ai/openapi.json)
+- Idempotency key: yes. POST /v1/tasks documents an optional Idempotency-Key header so network retries recover the existing task_id without double-billing. [OpenAPI Spec](https://open.scenepond.ai/openapi.json)
+- Cost reported per job: yes. Task responses report USD reservation and settlement metadata (and error.charged: false when a failed task releases its reservation), and the CLI/MCP expose pre-run dry-run cost estimation. [Async Media Tasks Guide](https://open.scenepond.ai/en/guides/async-media-tasks) and [OpenAPI Spec](https://open.scenepond.ai/openapi.json)
+- Multi-step workflow in one call: not published. One POST /v1/tasks call executes one model task. [OpenAPI Spec](https://open.scenepond.ai/openapi.json)
+- Official SDK or CLI repo: yes. Official CLI (npx -y scenepond), zero-dependency Python SDK/CLI and MCP server in lingozhi/scenepond-mcp. [CLI Docs](https://open.scenepond.ai/en/cli) and [lingozhi/scenepond-mcp](https://github.com/lingozhi/scenepond-mcp)
+
 ## Selection notes
 
 Wireflow and fal document the most of the job lifecycle: async runs, a signed completion webhook, cost per job and several steps in one call. Wireflow is the only provider here that documents an idempotency key, which matters when a timeout tempts you to retry a paid video job. Google, Replicate and fal sign their webhooks, so you can trust a delivery without calling back to check it. Runway reports cost on the task and runs your published Workflows or its prebuilt Recipes in one call, but you poll for every result, as you do on Luma's current API. MiniMax and Runware document callbacks without a signature, so verify the result by fetching the job before you act on it.
@@ -390,6 +423,7 @@ Record the provider, model, request body, job ID, idempotency key, webhook deliv
 
 - [mcp-video-generation-servers](https://github.com/a1adams/mcp-video-generation-servers): MCP servers that let an agent generate and edit video, with transport, auth and cost before a run.
 - [awesome-creatomate-alternatives](https://github.com/a1adams/awesome-creatomate-alternatives): video APIs that generate and assemble video, compared on public API, webhooks and batch fan-out.
+- [ai-video-api-pricing-benchmark](https://github.com/lingozhi/ai-video-api-pricing-benchmark): CC BY 4.0 daily-refreshed CSV and JSON dataset of AI video and image API tariffs and billing rules.
 
 ## How this list is maintained
 
