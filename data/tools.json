@@ -330,6 +330,43 @@
         "latestReleaseDate": "2026-12-23",
         "checkedAt": "2026-12-28"
       }
+    },
+    {
+      "n": 9,
+      "name": "Scenepond",
+      "tagline": "async task API for multi-vendor video and image models with Idempotency-Key and per-job cost",
+      "homepage": "https://open.scenepond.ai/en",
+      "docs": "https://open.scenepond.ai/en/guides/async-media-tasks",
+      "pricing": "https://open.scenepond.ai/en/pricing",
+      "claudeConnection": null,
+      "restApi": true,
+      "modelSupport": "Hosted video and image models (Seedance, Kling, HappyWan, Veo, Muse Video) through POST /v1/tasks",
+      "freeTier": "no",
+      "repo": "lingozhi/scenepond-mcp",
+      "note": "Documentation and OpenAPI review 2026-12-29.",
+      "quickstart": [
+        {
+          "label": "CLI dry-run quote (no API call spent) or async task guide:",
+          "lang": "bash",
+          "code": "npx -y scenepond video --model bytedance/seedance-2.6/text-to-video --prompt \"Aerial coastline at dawn\" --dry-run"
+        }
+      ],
+      "capabilities": {
+        "asyncJobPolling": true,
+        "completionWebhook": null,
+        "signedWebhookPayload": null,
+        "idempotencyKey": true,
+        "costReportedPerJob": true,
+        "multiStepWorkflowInOneCall": null,
+        "officialSdkOrCliRepo": true
+      },
+      "live": {
+        "stars": 0,
+        "lastPush": "2026-12-29T08:27:43Z",
+        "latestRelease": "v0.2.0",
+        "latestReleaseDate": "2026-12-14",
+        "checkedAt": "2026-12-29"
+      }
     }
   ]
 }
